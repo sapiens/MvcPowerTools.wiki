@@ -14,3 +14,6 @@ FiltersConventions.Config.RegisterControllers(typeof(HomeController).Assembly);
 //enable conventions
 FiltersConventions.Config.BuildAndEnable();
 ```
+
+### DI Container
+If you're using one, remember to register all the action filters with it. FiltersConventions uses the DependencyResolver to instantiate types.
