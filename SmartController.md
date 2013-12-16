@@ -19,7 +19,7 @@ DRY you say? Hmm. How about the action should be invoked ONLY when the model is 
 
 ```csharp
 [HttpPost]
-//todo
+[ValidModelOnly]
 public ActionResult Order(OrderModel model)
 {
     /*process*/
@@ -28,4 +28,22 @@ public ActionResult Order(OrderModel model)
 
 ```
 
-todo wip
+That's all you need.
+
+### Using a DI Container
+
+If you're using one you need to register the view models and the default policy for invalid models. 
+
+An example using Autofac
+
+```csharp
+var cb = new ContainerBuilder();
+//default policy
+ValidModelOnlyAttribute.RegisterContainerTypes(t=> cb.RegisterGeneric(t));
+
+//register view models
+var assembly = typeof(HomeController).Assembly;
+var models = assembly.GetExportedTypes().Where(d => d.Name.EndsWith("Model")).ToArray();          
+cb.RegisterTypes(models);
+
+```
