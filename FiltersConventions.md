@@ -1,6 +1,6 @@
 You want to apply an action filter only to some controller/action, based on a convention.
 
-In this example, we want that all controllers from the Admin namespace to be [Authorize]
+In this example, we want that all controllers from the Admin namespace to be [Authorize]d
 
 ```csharp
 //register controllers
