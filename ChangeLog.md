@@ -1,1 +1,1 @@
-** ver 1.0.0 (unreleased)
+**ver 1.0.0** (unreleased)
