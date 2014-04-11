@@ -1,1 +1,2 @@
-**ver 1.0.0** (unreleased)
+**ver 0.9.0-pre1** (prerelease)
+* First publicly available version
