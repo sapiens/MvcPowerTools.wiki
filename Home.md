@@ -1,7 +1,7 @@
 Welcome to the MvcPowerTools wiki!
 
-* [Html Conventions](https://github.com/sapiens/MvcPowerTools/wiki/HtmlConventions)
+* Html Conventions ([_Read Preview_](http://t.co/P2za9aPhjK)) - [Todo docs](https://github.com/sapiens/MvcPowerTools/wiki/HtmlConventions)
 * [Apply action filters by convention](https://github.com/sapiens/MvcPowerTools/wiki/FiltersConventions)
-* [Generate routes by convention](https://github.com/sapiens/MvcPowerTools/wiki/RoutingConventions)
-* [Flexible View Engine](https://github.com/sapiens/MvcPowerTools/wiki/ViewEngine)
+* Generate routes by convention([_Read Preview_](http://t.co/pOKPYtctSl)) - [Todo docs](https://github.com/sapiens/MvcPowerTools/wiki/RoutingConventions)
+* Flexible View Engine ([_Read Preview_](http://t.co/6RyJp7JiPC)) - [Todo docs](https://github.com/sapiens/MvcPowerTools/wiki/ViewEngine)
 * [Even slimmer controllers](https://github.com/sapiens/MvcPowerTools/wiki/SmartController)
