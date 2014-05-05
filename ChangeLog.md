@@ -1,4 +1,8 @@
 **0.11.0-pre**
+* [ValidModelOnly] can register itself in a Di Container
+* Added extension method to register filters conventions modules
+
+**0.11.0-pre**
 * Added html helpers for forms (for controller as handler convention)
 
 **0.10.0-pre**
