@@ -1,4 +1,4 @@
-**0.11.0-pre**
+**0.12.0-pre**
 * [ValidModelOnly] can register itself in a Di Container
 * Added extension method to register filters conventions modules
 
