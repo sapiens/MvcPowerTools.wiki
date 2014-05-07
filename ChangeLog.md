@@ -1,3 +1,13 @@
+**0.13.0-pre**
+* Added TwitterBootstrapFormElements html convention module. It adds bootstrap specific styles to Form fields.
+* Added validation message support in html conventions. You can create conventions for the Validation messages, besides Labels, Editors and Displays.
+* There is now an [EditorTemplate] which tells html conventions to
+render an EditorTemplates/[type_name].chstml .
+* Removed html helper which rendered a model template, just use the asp.net
+mvc helpers to render templates (EditorFor, DisplayFor).
+* Added TemplateModel() method which retrieves the template model when
+rendering a model template. This can be used by view engine conventions to rewrite view name/path based on model data.
+
 **0.12.0-pre**
 * [ValidModelOnly] can register itself in a Di Container
 * Added extension method to register filters conventions modules
