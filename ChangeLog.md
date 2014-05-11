@@ -1,3 +1,6 @@
+**0.14.0-pre**
+* Moved IPagedInput to CavemanTools library (dep)
+
 **0.13.0-pre**
 * Added TwitterBootstrapFormElements html convention module. It adds bootstrap specific styles to Form fields.
 * Added validation message support in html conventions. You can create conventions for the Validation messages, besides Labels, Editors and Displays.
