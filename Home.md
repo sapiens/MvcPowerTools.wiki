@@ -3,6 +3,7 @@ Welcome to the MvcPowerTools wiki!
 [Change Log](https://github.com/sapiens/MvcPowerTools/wiki/ChangeLog)
 
 * Html Conventions ([_Read Preview_](http://t.co/P2za9aPhjK)) - [Todo docs](https://github.com/sapiens/MvcPowerTools/wiki/HtmlConventions)
+** [Widget Builders](https://github.com/sapiens/MvcPowerTools/wiki/Widget-Builders)
 * [Apply action filters by convention](https://github.com/sapiens/MvcPowerTools/wiki/FiltersConventions)
 * Generate routes by convention ([_Read Preview_](http://t.co/pOKPYtctSl)) - [Todo docs](https://github.com/sapiens/MvcPowerTools/wiki/RoutingConventions)
  * WebApi support
