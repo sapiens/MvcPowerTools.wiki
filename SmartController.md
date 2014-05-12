@@ -38,8 +38,9 @@ An example using Autofac
 
 ```csharp
 var cb = new ContainerBuilder();
+
 //default policy
-ValidModelOnlyAttribute.RegisterContainerTypes(t=> cb.RegisterGeneric(t));
+ValidModelOnlyAttribute.RegisterInContainer(a=> builder.RegisterType(a).SingleInstance() ,t=>builder.RegisterGeneric(t));
 
 //register view models
 var assembly = typeof(HomeController).Assembly;
