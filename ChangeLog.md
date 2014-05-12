@@ -1,3 +1,6 @@
+**0.15.0-pre**
+* added Widget Builders
+
 **0.14.0-pre**
 * Moved IPagedInput to CavemanTools library (dep)
 
