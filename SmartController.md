@@ -30,7 +30,7 @@ public ActionResult Order(OrderModel model)
 
 That's all you need.
 
-### Using a DI Container
+## Using a DI Container
 
 If you're using one you need to register the view models and the default policy for invalid models. 
 
@@ -47,4 +47,32 @@ var assembly = typeof(HomeController).Assembly;
 var models = assembly.GetExportedTypes().Where(d => d.Name.EndsWith("Model")).ToArray();          
 cb.RegisterTypes(models);
 
+```
+## When models need some setup
+In a lot of situations you need to populate a view model with data from the db. [ValidModelOnly] uses the data sent by the user, but in order to fill the rest of the fields it needs a way to get that specific data. For that you need to create an implementation of **ISetupModel<T>** . 
+
+In this example, we want to populate the view model with the available page templates (for a drop box)
+
+```csharp
+
+ public class SetupAddPageModel : ISetupModel<AddPageModel>
+    {
+        private readonly ISettingsRepository _settingsRepo;
+        private readonly IFindPageTemplates _service;
+        public SetupAddPageModel(ISettingsRepository settingsRepo,IFindPageTemplates service)
+        {
+            _settingsRepo = settingsRepo;
+            _service = service;
+        }
+
+        public void Setup(AddPageModel model)
+        {
+            model.Template.Options.AddRange(_service.GetThemeTemplates(_settingsRepo.GetSettings<BrowsingSettings>().Theme));
+        }      
+    }
+```
+For this feature you do need a DI Container to register the model set up classes.
+
+```csharp
+ builder.RegisterAssemblyTypes(StaticConfig.AllAssemblies).AsClosedTypesOf(typeof (ISetupModel<>))
 ```
