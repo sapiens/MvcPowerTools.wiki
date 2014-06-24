@@ -42,7 +42,7 @@ var cb = new ContainerBuilder();
 //default policy
 ValidModelOnlyAttribute.RegisterInContainer(a=> builder.RegisterType(a).SingleInstance() ,t=>builder.RegisterGeneric(t));
 
-//register view models
+//if view models have constructor dependencies you should register them too
 var assembly = typeof(HomeController).Assembly;
 var models = assembly.GetExportedTypes().Where(d => d.Name.EndsWith("Model")).ToArray();          
 cb.RegisterTypes(models);
