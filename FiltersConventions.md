@@ -15,7 +15,7 @@ FiltersConventions.Config.RegisterControllers(typeof(HomeController).Assembly);
 FiltersConventions.Config.BuildAndEnable();
 ```
 ### Modules
-It's best to group your conventions in modules, it's easier to manage things that way. Then tell **FilterConventions** to register all modules.
+It's best to group your conventions into modules, it's easier to manage things that way. Then tell **FilterConventions** to register all modules.
 
 ```cssharp
  public class CommonFilters : FiltersConventionsModule
