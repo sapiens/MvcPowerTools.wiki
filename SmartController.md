@@ -74,5 +74,7 @@ In this example, we want to populate the view model with the available page temp
 For this feature you do need a DI Container to register the model set up classes.
 
 ```csharp
- builder.RegisterAssemblyTypes(StaticConfig.AllAssemblies).AsClosedTypesOf(typeof (ISetupModel<>))
+ContainerBuilder builder;
+ builder.RegisterAssemblyTypes(StaticConfig.AllAssemblies)
+ .AsClosedTypesOf(typeof (ISetupModel<>))
 ```
