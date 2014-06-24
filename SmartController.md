@@ -76,5 +76,5 @@ For this feature you do need a DI Container to register the model set up classes
 ```csharp
 ContainerBuilder builder;
  builder.RegisterAssemblyTypes(StaticConfig.AllAssemblies)
- .AsClosedTypesOf(typeof (ISetupModel<>))
+ .AsClosedTypesOf(typeof (ISetupModel<>));
 ```
