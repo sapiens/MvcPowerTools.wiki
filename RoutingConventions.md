@@ -120,7 +120,8 @@ RoutingConventions.Configure(c =>
                 //you want just to add modules in the future 
                 c.LoadModules(typeof (ConfigTask_Routing).Assembly);
 
-                //A predefined module that sets route http method constraints, based on method name (it starts with 'get' or 'post') and mvc attributes (HttpGet, HttpPost etc)
+                //A predefined module that sets route http method constraints, based on method name
+                //(it starts with 'get' or 'post') and mvc attributes (HttpGet, HttpPost etc)
                 c.LoadModule(new SemanticConstraints());
 
                 //default route
