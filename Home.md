@@ -7,7 +7,7 @@ Welcome to the MvcPowerTools wiki!
 * [Apply action filters by convention](https://github.com/sapiens/MvcPowerTools/wiki/FiltersConventions)
 * [Routing conventions](https://github.com/sapiens/MvcPowerTools/wiki/RoutingConventions) ([_Read Preview_](http://t.co/pOKPYtctSl))
  * [WebApi support](https://github.com/sapiens/MvcPowerTools/wiki/RoutingConventions#webapi)
- * [One Model In Handler Convention](https://github.com/sapiens/MvcPowerTools/wiki/OneModelInHandlerConvention)
+ * [One-Model-In Handler Convention](https://github.com/sapiens/MvcPowerTools/wiki/OneModelInHandlerConvention)
 * Flexible View Engine ([_Read Preview_](http://t.co/6RyJp7JiPC)) - [Todo docs](https://github.com/sapiens/MvcPowerTools/wiki/ViewEngine)
 * Command/Query Controllers ([_Read Preview_](http://t.co/lZoKYKuPTS))
 * [Even slimmer controllers](https://github.com/sapiens/MvcPowerTools/wiki/SmartController)
