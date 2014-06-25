@@ -16,6 +16,95 @@ public class AdminModule : RoutingConventionsModule
                     var rt = routeBuilderInfo.CreateRoute(url);
                     return new[] {rt};
                                      });
+
+        //if you have the controller named like its namespace, change it to 'main'
+        // something like 'admin/dashboard/dashboard' -> 'admin/dashboard/main'
+        conventions.If(ac =>
+                ac.Controller.Namespace.EndsWith(ac.Controller.ControllerNameWithoutSuffix())
+                )
+                .Modify((r, info) =>
+                {
+                    var name = info.ActionCall.Controller.ControllerNameWithoutSuffix().ToLower();
+                    if (r.Url.EndsWith(name))
+                    {
+                        r.Url = r.Url.Remove(r.Url.Length - name.Length) + "main";
+                    }
+                });
     }
 }
+```
+
+If you prefer to be more structured then you can define builders and modifiers in their own classes, then tell a module to use them
+
+```csharp
+public class ViewPageRouting : IBuildRoutes
+    {
+        public bool Match(ActionCall actionCall)
+        {
+            return actionCall.Controller == typeof(ViewPageController);
+        }
+
+        public IEnumerable<Route> Build(RouteBuilderInfo info)
+        {
+            var route = info.CreateRoute("{slug}");
+            route.Defaults["controller"] = "ViewPage";
+            return new[] { route };
+        }
+    }
+
+ //turns something like 'articles/listarticles' into 'articles/list'
+ // 'articles/articlesadd'->'articles/add'
+ public class RemoveDuplicateWords : IModifyRoute
+    {
+        public bool Match(ActionCall action)
+        {
+            var name = action.Controller.ControllerNameWithoutSuffix();
+            var namespaceEnding = GetNamespaceEnding(action);
+            return BeginsOrEndsWithWord(name,namespaceEnding) || BeginsOrEndsWithWord(name+"s",namespaceEnding);
+        }
+
+        private static string GetNamespaceEnding(ActionCall action)
+        {
+            return action.Controller.Namespace.Split('.').Last();
+        }
+
+        static bool BeginsOrEndsWithWord(string controller,string word)
+        {
+            return controller.StartsWith(word) || controller.EndsWith(word);
+        }
+
+        public void Modify(Route route, RouteBuilderInfo info)
+        {
+            var namespaceEnding = GetNamespaceEnding(info.ActionCall).ToLower();
+            var segments = route.Url.Split('/').Select(s =>
+            {
+                if (s.StartsWith(namespaceEnding) && s.Length != namespaceEnding.Length)
+                {
+                    return s.Substring(namespaceEnding.Length);
+                }
+                if (s.EndsWith(namespaceEnding) && s.Length != namespaceEnding.Length)
+                {
+                    return s.Substring(0,s.Length-namespaceEnding.Length);
+                }
+
+                if ((s + "s").EndsWith(namespaceEnding) && s.Length != namespaceEnding.Length-1)
+                {
+                    return s.Substring(0,s.Length-namespaceEnding.Length+1);
+                }
+                return s;
+            });
+            route.Url = string.Join("/", segments);
+        }
+    }
+
+   public class BrowseModule : RoutingConventionsModule
+    {
+        public override void Configure(IConfigureRoutingConventions conventions)
+        {
+            conventions.Add(new ViewPageRouting());
+            conventions.Add(new RemoveDuplicateWords());
+
+        }
+    }
+
 ```
