@@ -29,7 +29,8 @@ public class DocumentsListInput
      }
  }
 
-//the route will look like this 'ListArticles/{title}/page-{page}/{optionaltext}/{optionalid}'
+//the route will look like this
+// ListArticles/{title}/page-{page}/{optionaltext}/{optionalid}
 ```
 Title is a required parameter, Page has a default value, while the other properties are optional. Any user defined type is ignored, as well as member annotated with [ExcludeFromRoute]
 
