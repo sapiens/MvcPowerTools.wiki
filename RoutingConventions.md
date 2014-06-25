@@ -1,4 +1,4 @@
-A routing convention represents a rule of how to generate a route based on the action/controller matching a specified criteria. You can use conventions to build routes and to modify the generated routes. The recommended way is to group the conventions into a _RoutingConventionsModule_
+A routing convention represents a rule of how to generate a route based on the action/controller matching a specified criteria. You can use conventions to build routes and to modify the generated routes. It makes it easier to decouple routing from controller/actions and to make bulk changes when needed (instead of changing manually each route or route attributes for each controller, you just change a convention). You can have as many conventions as you'd like, each fit for specific cases. The recommended way is to group the conventions into modules by deriving from _RoutingConventionsModule_ .
 
 ```csharp
 public class AdminModule : RoutingConventionsModule
@@ -129,7 +129,7 @@ RoutingConventions.Configure(c =>
 
 ```
 
-Note that **RoutingConventions** just adds new routes to the existing routing table, it doesn't change anything, you can think of it as a route builder engine.
+Note that **RoutingConventions** just adds new routes to the existing routing table, it doesn't change anything, you can think of it as a route builder engine. 
 
 ###WebApi
 For WebApi, the configuration looks a bit different
