@@ -1,4 +1,4 @@
-A routing convention represents a rule of how to generate a route based on the action/controller matching a specified criteria. You can use conventions to build routes and to modify the generated routes. The recommended way is to group the conventions into a **RoutingConvetionsModule**
+A routing convention represents a rule of how to generate a route based on the action/controller matching a specified criteria. You can use conventions to build routes and to modify the generated routes. The recommended way is to group the conventions into a _RoutingConventionsModule_
 
 ```csharp
 public class AdminModule : RoutingConventionsModule
