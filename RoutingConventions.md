@@ -108,3 +108,43 @@ public class ViewPageRouting : IBuildRoutes
     }
 
 ```
+##Configuration
+In your favourite startup task (in this example, it's _ConfigTask_Routing_) you need to write only this
+
+```csharp
+RoutingConventions.Configure(c =>
+            {
+                //required
+                c.RegisterControllers(typeof (ConfigTask_Routing).Assembly);
+
+                //you want just to add modules in the future 
+                c.LoadModules(typeof (ConfigTask_Routing).Assembly);
+
+                //A predefined module that sets route http method constraints, based on method name (it starts with 'get' or 'post') and mvc attributes (HttpGet, HttpPost etc)
+                c.LoadModule(new SemanticConstraints());
+
+                //default route
+                c.HomeIs<HomeController>(h => h.Get(null));
+            });
+
+```
+
+Note that **RoutingConventions** just adds new routes to the existing routing table, it doesn't change anything, you can think of it as a route builder engine.
+
+###WebApi
+For WebApi, the configuration looks a bit different
+
+```csharp
+RoutingConventions.Configure(c =>
+            {
+                //required
+                c.RegisterControllers(typeof (ConfigTask_Routing).Assembly);
+
+                //you want just to add modules in the future 
+                c.LoadModules(typeof (ConfigTask_Routing).Assembly);
+
+                //A predefined module that sets route http method constraints, based on method name (it starts with 'get' or 'post') and mvc attributes (HttpGet, HttpPost etc)
+                c.LoadModule(new SemanticConstraints());
+            },GlobalConfiguration.Configuration);
+
+```
