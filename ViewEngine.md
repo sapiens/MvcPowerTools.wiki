@@ -111,7 +111,7 @@ You want even more cool stuff? How about, when rendering a display/editor templa
 ```
 You can see the [Order] annotation. You can use that attribute to specify in which order the view engine should consider the conventions. The engine stops at the first matching conventions, so when you have many conventions, the specific ones should come first, then the generic ones.
 
-**Important** A convention doesn't distinguish between views and partials. If you need more flexible rules for partials, it's best to create specific conventions for views and partials.
+**Important:** A convention doesn't distinguish between views and partials. If you need more flexible rules for partials, it's best to create specific conventions for views and partials.
 
 For example, I have these rules (I'm in an Admin context/folder/namespace):
 - views are either in the same folder as the controller or in the ~/Admin folder;
