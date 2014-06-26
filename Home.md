@@ -8,7 +8,7 @@ Welcome to the MvcPowerTools wiki!
 * [Routing conventions](https://github.com/sapiens/MvcPowerTools/wiki/RoutingConventions) ([_Read Preview_](http://t.co/pOKPYtctSl))
  * [WebApi support](https://github.com/sapiens/MvcPowerTools/wiki/RoutingConventions#webapi)
  * [One-Model-In Handler Convention](https://github.com/sapiens/MvcPowerTools/wiki/OneModelInHandlerConvention)
-* Flexible View Engine ([_Read Preview_](http://t.co/6RyJp7JiPC)) - [Todo docs](https://github.com/sapiens/MvcPowerTools/wiki/ViewEngine)
+* [Flexible View Engine](https://github.com/sapiens/MvcPowerTools/wiki/ViewEngine) ([_Read Preview_](http://t.co/6RyJp7JiPC))
 * Command/Query Controllers ([_Read Preview_](http://t.co/lZoKYKuPTS))
 * [Even slimmer controllers](https://github.com/sapiens/MvcPowerTools/wiki/SmartController)
 
