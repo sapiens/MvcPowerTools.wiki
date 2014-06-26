@@ -19,7 +19,7 @@ httpContext.UpdateTheme("MyTheme);
 By default it's assumed this structure
 
 ```
-~ - Themes - [theme_name] - Style
+~/ - Themes - [theme_name] - Style
                           - Scripts
                           - Views
 ```
