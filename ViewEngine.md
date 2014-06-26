@@ -83,7 +83,9 @@ public class ViewPage : IFindViewConvention
 ```
 If I Match the above convention to apply to mobile devices, and return 'viewName+"Mobile.cshtml"', I'm implementing the same Mvc mobile functionality.
 
-You want even more cool stuff? How about, when rendering a display/editor template (via HtmlConventions) you can get and use the template model data to select which view should be used. In this example, I have an editor template for the _DocumentContent_ type. But, I want to have multiple templates for the same model :) . The partials' names should be like "DocumentContent.html.cshtml" or "DocumentContent.markdown.cshtml" etc, i.e the partial name depends on a model property,in this case the _Format_ property.
+You want even more cool stuff? How about, when rendering a display/editor template (via HtmlConventions) you can get and use the template model data to select which view should be used?
+
+ In this example, I have an editor template for the _DocumentContent_ type. But, I want to have multiple templates for the same model :) . The partials' names should be like "DocumentContent.html.cshtml" or "DocumentContent.markdown.cshtml" etc, i.e the partial name depends on a model property,in this case the _Format_ property.
 
 ```csharp
  [Order(1)]
