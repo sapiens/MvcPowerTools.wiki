@@ -83,4 +83,105 @@ public class ViewPage : IFindViewConvention
 ```
 If I Match the above convention to apply to mobile devices, and return 'viewName+"Mobile.cshtml"', I'm implementing the same Mvc mobile functionality.
 
-You want even more cool stuff?
+You want even more cool stuff? How about, when rendering a display/editor template (via HtmlConventions) you can get and use the template model data to select which view should be used. In this example, I have an editor template for the _DocumentContent_ type. But, I want to have multiple templates for the same model :) . The partials' names should be like "DocumentContent.html.cshtml" or "DocumentContent.markdown.cshtml" etc, i.e the partial name depends on a model property,in this case the _Format_ property.
+
+```csharp
+ [Order(1)]
+    public class DocumentContentTemplates : IFindViewConvention
+    {
+        public bool Match(ControllerContext context, string viewName)
+        {
+            return viewName.Contains("DocumentContent");            
+        }
+
+        public string GetViewPath(ControllerContext controllerContext, string viewName)
+        {
+            var model = controllerContext.TemplateModel<DocumentContent>(viewName);
+            var path = "~/Admin/EditorTemplates/DocumentContent."+model.Format.ToLower()+".cshtml";
+            return path;
+        }
+
+        public string GetMasterPath(ControllerContext controllerContext, string masterName)
+        {
+            return "";
+        }
+    }
+```
+You can see the [Order] annotation. You can use that attribute to specify in which order the view engine should consider the conventions. The engine stops at the first matching conventions, so when you have many conventions, the specific ones should come first, then the generic ones.
+
+**Important** A convention doesn't distinguish between views and partials. If you need more flexible rules for partials, it's best to create specific conventions for views and partials.
+
+For example, I have these rules (I'm in an Admin context/folder/namespace):
+- views are either in the same folder as the controller or in the ~/Admin folder;
+- views are named after their controllers (I'm using controller as a handler convention i.e one action per controller with method for GET and POST);
+- a partial name always starts with '_';
+- a partial exists in the same folder as the controller or in the ~/Admin folder .
+
+Here are the conventions
+
+```csharp
+ [Order(1)]
+    public class AdminFindViews : BaseAdminFindViews
+    {
+        public override bool Match(ControllerContext context, string viewName)
+        {
+            return base.Match(context, viewName) && !viewName.StartsWith("_") && !FlexibleViewEngine.IsMvcTemplate(viewName);
+        }
+
+        /// <summary>
+        /// Gets relative path for view. 
+        /// </summary>
+        /// <param name="controllerContext"/><param name="viewName"/>
+        /// <returns/>
+        public override string GetViewPath(ControllerContext controllerContext, string viewName)
+        {
+            var ctrl = controllerContext.Controller.GetType();
+
+           //converts a namespace string to an url path
+            var path = ctrl.ToWebsiteRelativePath(GetType().Assembly);
+            return path + ".cshtml";
+        }
+    }
+
+ [Order(2)]
+    public class AdminFindPartialViews : BaseAdminFindViews
+    {
+        public override bool Match(ControllerContext context, string viewName)
+        {
+            return base.Match(context, viewName) && (viewName.StartsWith("_") || FlexibleViewEngine.IsMvcTemplate(viewName));
+        }
+
+        /// <summary>
+        /// Gets relative path for view. 
+        /// </summary>
+        /// <param name="controllerContext"/><param name="viewName"/>
+        /// <returns/>
+        public override string GetViewPath(ControllerContext controllerContext, string viewName)
+        {
+            var nspace = controllerContext.Controller.GetType().Namespace.Urlize(GetType().Assembly);
+            return "~/" + nspace +"/"+ viewName + ".cshtml";
+        }
+    }
+
+ [Order(3)]
+    public class AdminDefaultViewsPath : BaseAdminFindViews
+    {
+        /// <summary>
+        /// Gets relative path for view. 
+        /// </summary>
+        /// <param name="controllerContext"/><param name="viewName"/>
+        /// <returns/>
+        public override string GetViewPath(ControllerContext controllerContext, string viewName)
+        {
+            if (!viewName.StartsWith("_"))
+            {
+                viewName = controllerContext.RouteData.GetRequiredString("controller");
+            }
+            return "~/Admin/" + viewName + ".cshtml";
+        }
+    }
+```
+
+So, first search for the view/partial in the controller's (namespace)folder then search in the ~/Admin folder. And here's how the directory structure looks like.
+
+![Imgur](http://i.imgur.com/3ZVhz4l.png?1)
