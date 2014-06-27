@@ -67,7 +67,9 @@ Now, every time you want to render a property like "SomethingId" or a type havin
 
 //other helpers
 @Html.TextArea(d=>d.Title).Cols(5).Rows(10).AddClass("control")
+
 @Html.LinkTo("controller","Hi there",new{Id=1}).Add("someClass")
+
 @using (Html.BeginForm<AddPostController>(f => f.DoGET().Attr("role", "form")))
 {}
 
