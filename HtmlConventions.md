@@ -43,10 +43,36 @@ It contains a group of html conventions which themselves can be for editing purp
 Now, every time you want to render a property like "SomethingId" or a type having such property , it will automatically generate a hidden field. MvcPowerTools doesn't hijack the default html helpers, so yo have to use the HtmlConventions helpers for that.
 
 ```csharp
-//in your views
+//renders whole view model editor widgets (by default,one for each property)
 @Html.EditModel() 
+
+//renders a property editor
 @Html.Edit(m=>m.SomethingId)
+
+//renders any model editor
+@Html.EditorWidget(someModel)
+
+//renders whole view model widgets (by default,one for each property)
+@Html.DisplayModel() 
+
+//renders a property
+@Html.Display(m=>m.SomethingId)
+
+//renders any model
+@Html.DisplayWidget(someModel)
+
+//display validation message 
+@Html.ValidationMessage(m=>m.Title)
+
+//other helpers
+@Html.TextArea(d=>d.Title).Cols(5).Rows(10).AddClass("control")
+@Html.LinkTo("controller","Hi there",new{Id=1}).Add("someClass")
+@using (Html.BeginForm<AddPostController>(f => f.DoGET().Attr("role", "form")))
+{}
+
+@using(Html.BeginForm("controller","action",f=>f.DoGET().Attr("role", "form")))
+{}
 ```
-So, it's pretty much the 'official' helper without the 'For' part. In an app based on HtmlConventions, these 2 helpers will be all the code required to render any form fields in any view. 
+
 
 //todo
