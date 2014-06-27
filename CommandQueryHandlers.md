@@ -58,3 +58,29 @@ A few words about the above code
 - From a design point of view, the handlers are actually application services;
 - A query handler will usually reside in the DAL;
 - A command handler should be part of the application layer (in a CRUD app, it doesn't matter).
+
+## Command and Query Controllers
+If you're using the Controller as Handler convention, then you can make use of the predefined **_QueryController_** and **CommandController_**
+
+```csharp
+    public class ListArticlesController:QueryController<DocumentsListInput,ArticlesListModel>
+    {
+        public override ActionResult Get(DocumentsListInput input)
+        {
+            return this.Handle(input);
+        }
+    }
+
+   public class AddPostController : CommandController<AddPostModel,NoResult>
+    {
+        public ActionResult Get()
+        {
+           return View(new AddPostModel());
+        }
+
+        public override ActionResult Post(AddPostModel model)
+        {
+           return this.Handle(model, noResult => this.RedirectToController<PostsListController>(c => c.Get(new PagedInput())));
+        }
+    }
+```
