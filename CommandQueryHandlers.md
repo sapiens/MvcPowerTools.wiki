@@ -60,7 +60,7 @@ A few words about the above code
 - A command handler should be part of the application layer (in a CRUD app, it doesn't matter).
 
 ## Command and Query Controllers
-If you're using the Controller as Handler convention, then you can make use of the predefined **_QueryController_** and **CommandController_**
+If you're using the Controller as Handler convention, then you can make use of the predefined **_QueryController_** and **_CommandController_**
 
 ```csharp
     public class ListArticlesController:QueryController<DocumentsListInput,ArticlesListModel>
