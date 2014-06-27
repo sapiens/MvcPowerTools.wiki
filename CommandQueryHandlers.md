@@ -1,4 +1,4 @@
-Ever since I've read Jimmy Boggard's [article about Query Handlers ](http://lostechies.com/jimmybogard/2013/10/29/put-your-controllers-on-a-diet-gets-and-queries/) I knew I want to support that approach for MvcPowerTools. It's also my current preferable approach to handle the query part of CQRS.
+Ever since I've read Jimmy Bogard's [article about Query Handlers ](http://lostechies.com/jimmybogard/2013/10/29/put-your-controllers-on-a-diet-gets-and-queries/) I knew I want to support that approach for MvcPowerTools. It's also my current preferable approach to handle the query part of CQRS.
 
 My implementation is a bit different than Jimmy's, but it has the same results. We need a DI Container, an input and output model (very often this is the view model) and the query handler itself
 
