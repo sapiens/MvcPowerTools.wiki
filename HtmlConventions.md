@@ -78,7 +78,9 @@ Now, every time you want to render a property like "SomethingId" or a type havin
 - The recommended approach is to have separated modules for _Build_ , _Modify_ , _Ignore_ conventions;
 - _Build_ conventions (Builders) should be ordered from the most specific to the most generic;
 - _Modifying_ conventions (Modifiers) should be ordered from the most generic to the most specific;
-- [Widget builders]() are shortcuts to define conventions for a type.
+- [Widget builders](https://github.com/sapiens/MvcPowerTools/wiki/Widget-Builders) are shortcuts to define conventions for a type.
+
+Check the [predefined conventions](https://github.com/sapiens/MvcPowerTools/tree/master/src/MvcPowerTools/Html/Conventions) for actual examples.
 
 ### Model attributes with conventions significance
 
