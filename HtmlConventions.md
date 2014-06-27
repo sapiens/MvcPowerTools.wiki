@@ -40,28 +40,29 @@ Here's how a module looks like
 ```
 It contains a group of html conventions which themselves can be for editing purposes (_Editors_ - used above, _Labels_ , _Validation_) and for display (_Displays_) . The above example, says that for any property of our view model that ends with "Id", the widget should be a hidden input element. 
 
+## Using Html Conventions
 Now, every time you want to render a property like "SomethingId" or a type having such property , it will automatically generate a hidden field. MvcPowerTools doesn't hijack the default html helpers, so yo have to use the HtmlConventions helpers for that.
 
 ```csharp
-//renders whole view model editor widgets (by default,one for each property)
+//builds the whole view model editor widgets (by default,one for each property)
 @Html.EditModel() 
 
-//renders a property editor
+//builds a property editor
 @Html.Edit(m=>m.SomethingId)
 
-//renders any model editor
+//builds any model editor
 @Html.EditorWidget(someModel)
 
-//renders whole view model widgets (by default,one for each property)
+//builds the whole view model widgets (by default,one for each property)
 @Html.DisplayModel() 
 
-//renders a property
+//builds a property
 @Html.Display(m=>m.SomethingId)
 
-//renders any model
+//builds any model
 @Html.DisplayWidget(someModel)
 
-//display validation message 
+//builds validation message 
 @Html.ValidationMessage(m=>m.Title)
 
 //other helpers
@@ -74,5 +75,11 @@ Now, every time you want to render a property like "SomethingId" or a type havin
 {}
 ```
 
+### Model attributes with conventions significance
 
-//todo
+Sometimes you want to tell Html Conventions (HC) some hints on how to approach a certain type, without creating your own convention.
+
+- **[EditorTemplate]/[DisplayTemplate]** - tells HC to use a partial template with the type's name, exactly like in Asp.Net Mvc (in this case, HC mimics MVC behaviour). This way, you can render some properties via conventions while others are rendered via templates;
+- **[PropertiesOrder]** - HC renders the widgets in the same order as the properties were declared. When having a view model inheriting from another, that order might not be what you want. Decorate the view model with this attribute to specify in which order the widgets should be built.
+- **[AsOneElement]** - by default, everytime HC encounters an user defined type it treats it as an element 
+composed from the type's properties widgets. With this attribute, you tell HC to ignore the type properties.
