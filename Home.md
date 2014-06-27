@@ -10,6 +10,6 @@ Welcome to the MvcPowerTools wiki!
  * [One-Model-In Handler Convention](https://github.com/sapiens/MvcPowerTools/wiki/OneModelInHandlerConvention)
 * [Flexible View Engine](https://github.com/sapiens/MvcPowerTools/wiki/ViewEngine) ([_Read Preview_](http://t.co/6RyJp7JiPC))
  * [Themes support](https://github.com/sapiens/MvcPowerTools/wiki/Themes)
-* Command/Query Controllers ([_Read Preview_](http://t.co/lZoKYKuPTS))
+* [Slim Controllers](https://github.com/sapiens/MvcPowerTools/wiki/CommandQueryHandlers) ([_Read Preview_](http://t.co/lZoKYKuPTS))
 * [Even slimmer controllers](https://github.com/sapiens/MvcPowerTools/wiki/SmartController)
 
