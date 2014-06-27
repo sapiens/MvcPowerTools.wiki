@@ -74,12 +74,17 @@ Now, every time you want to render a property like "SomethingId" or a type havin
 @using(Html.BeginForm("controller","action",f=>f.DoGET().Attr("role", "form")))
 {}
 ```
+### Things to know
+- The recommended approach is to have separated modules for _Build_ , _Modify_ , _Ignore_ conventions;
+- _Build_ conventions (Builders) should be ordered from the most specific to the most generic;
+- _Modifying_ conventions (Modifiers) should be ordered from the most generic to the most specific;
+- [Widget builders]() are shortcuts to define conventions for a type.
 
 ### Model attributes with conventions significance
 
 Sometimes you want to tell Html Conventions (HC) some hints on how to approach a certain type, without creating your own convention.
 
 - **[EditorTemplate]/[DisplayTemplate]** - tells HC to use a partial template with the type's name, exactly like in Asp.Net Mvc (in this case, HC mimics MVC behaviour). This way, you can render some properties via conventions while others are rendered via templates;
-- **[PropertiesOrder]** - HC renders the widgets in the same order as the properties were declared. When having a view model inheriting from another, that order might not be what you want. Decorate the view model with this attribute to specify in which order the widgets should be built.
-- **[AsOneElement]** - by default, everytime HC encounters an user defined type it treats it as an element 
+- **[PropertiesOrder]** - HC builds the widgets in the same order as the properties were declared. When having a view model inheriting from another, that order might not be what you want. Decorate the view model with this attribute to specify in which order the widgets should be built.
+- **[AsOneElement]** - by default, every time HC encounters an user defined type it treats it as an element 
 composed from the type's properties widgets. With this attribute, you tell HC to ignore the type properties.
