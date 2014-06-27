@@ -50,9 +50,9 @@ public class ArticlesController:Controller
 
 ```
 A few words about the above code
-- You have query interfaces and command interfaces, which will be implemented by handlers. One handler per (input,output) combination;
+- You have query interfaces (**_IHandleQuery<TInput,TOuput>_ and _IHandleQueryAsync<TInput,TOutput>_** ) and command interfaces (**_IHandleCommand<TInput,TResult>_**), which will be implemented by handlers. One handler per (input,output) combination;
 - The DI Container registration uses a common interface to register all handlers regardless of their type. That line of code is all you'll ever need to use with a Di Container;
-- No magic involved, the helpers (input.Query<output> and input.SendAndReturn<result>) are using the Dependency Resolver to get and execute the concrete handler instances;
+- No magic involved, the helpers (_input.Query<output>()_ and _input.SendAndReturn<result>()_) are using the Dependency Resolver to get and execute the concrete handler instances;
 - When you want to return an empty command result, use the predefined **NoResult.Instance** (so that you don't need to create a new class for this single purpose);
 - When there's an empty input (rare, but it can happen), use **NoInput.Instance**;
 - From a design point of view, the handlers are actually application services;
