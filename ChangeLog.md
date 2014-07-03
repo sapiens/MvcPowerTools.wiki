@@ -1,3 +1,6 @@
+** 1.0.0**
+* release
+
 **0.15.0-pre**
 * added Widget Builders
 
