@@ -1,3 +1,7 @@
+**1.1.0**
+* helpers dealing with url generation take route values argument
+* html conventions enhancements (thanks Matt Sollars)
+
 **1.0.0**
 * release
 
