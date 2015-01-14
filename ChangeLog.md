@@ -1,3 +1,8 @@
+**1.2.0**
+* added UrlizeNamespace ext method
+* added NamespaceBasedRouting convention
+* added more view engine conventions to deal with partials in the same folder as controller
+
 **1.1.0**
 * helpers dealing with url generation take route values argument
 * html conventions enhancements (thanks Matt Sollars)
