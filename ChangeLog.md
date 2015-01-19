@@ -1,3 +1,7 @@
+**1.3.2**
+* Added overloads for extension methods used to register controllers for Routing Conventions.
+* Angular support doesn't Html encode attribute values now
+
 **1.2.0**
 * added UrlizeNamespace ext method
 * added NamespaceBasedRouting convention
