@@ -1,3 +1,7 @@
+**1.3.3**
+* creating a new Route now instantiates DataToken dictionary
+* NamespaceBasedRouting now works with controllers with the same name but in different namespaces
+
 **1.3.2**
 * Added overloads for extension methods used to register controllers for Routing Conventions.
 * Angular support doesn't Html encode attribute values now
